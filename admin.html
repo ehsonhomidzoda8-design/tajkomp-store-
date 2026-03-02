@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>TajKomp | Admin</title>
+    <style>
+        body { background:#0a0a0a; color:white; font-family:sans-serif; padding:20px; }
+        .box { background:#111; padding:20px; border-radius:15px; border:1px solid #333; margin-bottom:20px; max-width: 900px; margin: auto; }
+        input, select, textarea { width:100%; padding:12px; margin:8px 0; background:#1a1a1a; border:1px solid #444; color:white; border-radius:8px; box-sizing:border-box; outline:none; }
+        .btn { width:100%; padding:15px; background:#00f2ff; border:none; color:black; font-weight:bold; cursor:pointer; border-radius:8px; margin-top:10px; text-transform: uppercase; }
+        .tabs { display:flex; gap:10px; margin-bottom:20px; overflow-x: auto; padding-bottom: 5px; }
+        .tab-btn { flex:1; padding:12px; background:#222; border:1px solid #444; color:white; cursor:pointer; border-radius:8px; white-space: nowrap; }
+        .tab-btn.active { border-color:#00f2ff; color:#00f2ff; background: #002b2e; }
+        table { width:100%; border-collapse:collapse; margin-top: 10px; }
+        th, td { border:1px solid #222; padding:12px; text-align:left; font-size: 13px; }
+        .login-screen { position:fixed; top:0; left:0; width:100%; height:100%; background:#050505; display:flex; justify-content:center; align-items:center; z-index:9999; }
+    </style>
+</head>
+<body>
+
+    <div id="login-box" class="login-screen">
+        <div class="box" style="width:300px; text-align:center;">
+            <h2>TajKomp ADMIN</h2>
+            <input type="password" id="admin-pass" placeholder="Пароль">
+            <button class="btn" onclick="checkAdmin()">Войти</button>
+        </div>
+    </div>
+
+    <div id="admin-main" style="display:none;">
+        <div class="tabs">
+            <button class="tab-btn" onclick="window.location.href='/'" style="background:#004a4d;">🏠 Сайт</button>
+            <button class="tab-btn active" id="t-add" onclick="showTab('add')">Добавить</button>
+            <button class="tab-btn" onclick="showTab('list'); loadProducts();">Товары</button>
+            <button class="tab-btn" onclick="showTab('orders'); loadOrders();">Заказы</button>
+            <button class="tab-btn" onclick="showTab('users'); loadUsers();">Клиенты</button>
+        </div>
+
+        <div id="tab-add" class="box">
+            <h3>Управление товаром</h3>
+            <input type="hidden" id="edit-id">
+            <input type="text" id="name" placeholder="Название">
+            <select id="category">
+                <option value="Ноутбуки">Ноутбуки</option>
+                <option value="Телефон">Телефон</option>
+                <option value="Наушники">Наушники</option>
+                <option value="клавиатура">клавиатура</option>
+                <option value="мышка">мышка</option>
+            </select>
+            <input type="number" id="price" placeholder="Цена">
+            <input type="number" id="oldPrice" placeholder="Старая цена">
+            <input type="text" id="img1" placeholder="Фото 1">
+            <textarea id="specs" rows="3" placeholder="Характеристики"></textarea>
+            <button class="btn" onclick="save()">Сохранить</button>
+        </div>
+
+        <div id="tab-list" class="box" style="display:none;">
+            <table>
+                <thead><tr><th>Название</th><th>Цена</th><th>Действие</th></tr></thead>
+                <tbody id="prod-list"></tbody>
+            </table>
+        </div>
+
+        <div id="tab-orders" class="box" style="display:none;">
+            <h3>История заказов</h3>
+            <table>
+                <thead><tr><th>Дата</th><th>Клиент</th><th>Товары</th><th>Сумма</th></tr></thead>
+                <tbody id="order-list"></tbody>
+            </table>
+        </div>
+
+        <div id="tab-users" class="box" style="display:none;">
+            <h3>Список клиентов</h3>
+            <table>
+                <thead><tr><th>Телефон</th><th>Пароль</th><th>Дата регистрации</th></tr></thead>
+                <tbody id="user-list"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const PASS = "iPhone05092005";
+
+        function checkAdmin() {
+            if(document.getElementById('admin-pass').value === PASS) {
+                document.getElementById('login-box').style.display='none';
+                document.getElementById('admin-main').style.display='block';
+            } else alert('Нет!');
+        }
+
+        function showTab(n) {
+            ['add', 'list', 'orders', 'users'].forEach(t => document.getElementById('tab-'+t).style.display = t===n?'block':'none');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            if(event) event.target.classList.add('active');
+        }
+
+        async function save() {
+            const eid = document.getElementById('edit-id').value;
+            const data = {
+                name: document.getElementById('name').value,
+                category: document.getElementById('category').value,
+                price: document.getElementById('price').value,
+                oldPrice: document.getElementById('oldPrice').value || null,
+                images: [document.getElementById('img1').value],
+                specs: document.getElementById('specs').value,
+                inStock: true
+            };
+            const method = eid ? 'PUT' : 'POST';
+            const url = eid ? `/api/admin/product/${eid}` : '/api/admin/add';
+            await fetch(url, { method, headers: {'Content-Type':'application/json'}, body: JSON.stringify(data)});
+            location.reload();
+        }
+
+        async function loadProducts() {
+            const res = await fetch('/api/products');
+            const data = await res.json();
+            document.getElementById('prod-list').innerHTML = data.map(p => `<tr><td>${p.name}</td><td>${p.price}</td><td><button onclick="editProduct(${p.id})">✏️</button></td></tr>`).join('');
+        }
+
+        async function loadUsers() {
+            const res = await fetch('/api/admin/users');
+            const data = await res.json();
+            document.getElementById('user-list').innerHTML = data.map(u => `<tr><td>${u.phone}</td><td>${u.password}</td><td>${new Date(u.createdAt).toLocaleDateString()}</td></tr>`).join('');
+        }
+
+        async function loadOrders() {
+            const res = await fetch('/api/admin/orders');
+            const data = await res.json();
+            document.getElementById('order-list').innerHTML = data.reverse().map(o => `<tr><td>${o.date}</td><td>${o.userPhone}</td><td>${o.items.join(', ')}</td><td>${o.total} TJS</td></tr>`).join('');
+        }
+
+        function editProduct(id) { /* Логика редактирования... */ }
+    </script>
+</body>
+</html>

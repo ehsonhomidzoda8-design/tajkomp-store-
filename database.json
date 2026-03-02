@@ -1,0 +1,57 @@
+{
+  "products": [
+    {
+      "id": 1772479271925,
+      "name": "Видеокарта Gigabyte RTX3070 8GB 256bit",
+      "category": "",
+      "price": 3999,
+      "oldPrice": null,
+      "images": [
+        "https://forcecom.kz/upload/iblock/800/800a8e8d1fd30a2e97a2024fe8d8c6d6.jpg",
+        "https://compbest.com.ua/content/images/50/novaya_diskretnaya_videokarta_nvidia_geforce_rtx_3070_ti_8_gb_gddr6x_256-bit_2x_hdmi_2x_displayport_korobka-50454864667488_small11.jpg",
+        "https://files.somon.tj/media/cache1/a9/53/a953d695dca61346d658ca42205e533c.jpg"
+      ],
+      "specs": "Видеокарта Gigabyte GeForce RTX 3070 8GB с шиной 256 бит — это производительное решение на базе архитектуры NVIDIA Ampere, предназначенное для гейминга в разрешении 1440p (2K) на максимальных настройках графики. Она оснащена 8 ГБ видеопамяти стандарта GDDR6 и обладает высокой пропускной способностью благодаря широкой шине памяти",
+      "inStock": true
+    },
+    {
+      "id": 1772481071353,
+      "name": "Клавиатура механическая VV_HUNTER V500 COMBO",
+      "category": "клавиатура",
+      "price": 299,
+      "oldPrice": 399,
+      "images": [
+        "https://m.media-amazon.com/images/I/611okAB6ZkL._AC_SX425_.jpg",
+        "https://m.media-amazon.com/images/I/616Pj5aEAKL._AC_SX425_.jpg",
+        ""
+      ],
+      "specs": "Игровой комплект VV.Hunter V500 COMBO включает полноразмерную механическую клавиатуру с переключателями Blue Switch и проводную мышь M280. Набор ориентирован на геймеров, предлагая высокую тактильную отдачу и настраиваемую RGB-подсветку.",
+      "inStock": true
+    }
+  ],
+  "users": [
+    {
+      "phone": "978117811",
+      "password": "099999999",
+      "createdAt": "2026-03-02T18:10:38.516Z"
+    },
+    {
+      "phone": "944442044",
+      "password": "12345678",
+      "createdAt": "2026-03-02T18:18:11.208Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1772484165033,
+      "userPhone": "978117811",
+      "items": [
+        "Клавиатура механическая VV_HUNTER V500 COMBO",
+        "Видеокарта Gigabyte RTX3070 8GB 256bit"
+      ],
+      "total": 4298,
+      "paymentMethod": "Корти Салом",
+      "date": "03.03.2026, 01:42:45"
+    }
+  ]
+}
